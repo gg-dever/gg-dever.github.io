@@ -168,7 +168,7 @@ export const projects: Card[] = [
 export const philosophy: { title: string; body: string }[] = [
   {
     title: 'Programmatic-First Analysis',
-    body: 'I treat programmatic analysis as a required first layer, not a fallback. During my Telco Churn Analysis, I learned that reaching for complex models before interrogating the data itself is a sequencing problem. Clean data handed to models produces better results: accuracy jumped from 68% to 89% when I got this right.',
+    body: 'I treat programmatic analysis as a required first layer, not a fallback. During Co-Keeper, my expense-categorization project, I learned that reaching for complex models before interrogating the data itself is a sequencing problem. Clean data handed to models produces better results: the Naive Bayes classifier\'s accuracy jumped from 68% to 89% when I got this right.',
   },
   {
     title: 'Human-Readable Infrastructure',
