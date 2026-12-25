@@ -1,0 +1,20 @@
+# Keeps the Co-Keeper demo (Render free tier, sleeps after 15 idle minutes) awake
+# during US working hours, so a recruiter clicking the link doesn't wait ~20 s.
+# Weekdays 13:00-23:59 UTC (7am-6pm Central). About 480 Render hours a month for
+# both services, under the free 750; pinging 24/7 would go over and suspend them.
+name: Keep demos awake
+on:
+  schedule:
+    - cron: '*/10 13-23 * * 1-5'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping Co-Keeper frontend and backend
+        run: |
+          for url in https://cokeeper-frontend.onrender.com/ https://cokeeper-backend.onrender.com/health; do
+            curl -s -o /dev/null --max-time 90 -w "%{http_code} %{time_total}s $url\n" "$url" || echo "failed $url"
+          done
