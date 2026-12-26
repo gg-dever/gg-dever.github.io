@@ -131,14 +131,14 @@ export const projects: Card[] = [
   },
   {
     title: 'Co-Keeper',
-    meta: 'Automated Expense Categorization',
-    body: 'Scalable data pipeline for processing and categorizing financial transactions with ML-powered classification',
+    meta: 'Ledger Account Categorization',
+    body: 'ML model that assigns a company\'s transactions to its general-ledger accounts, started as a team capstone and continued solo',
     points: [
-      'Built pipeline processing year-long expense data for tax platform integration (QuickBooks, Xero)',
-      'Implemented TFIDF + Naive Bayes model for transaction categorization',
-      'Created interactive dashboard visualizing model accuracy and predictions',
+      '85.9% accuracy on 2025 transactions across 33 accounts, trained only on earlier years, vs 78.9% for a vendor lookup',
+      'Feature pipeline with merchant-name normalization and vendor matching; compared Naive Bayes, CatBoost and XGBoost',
+      'Found that random train/test splits overstate accuracy (about 91%) next to year-based splits (73% to 86%)',
     ],
-    tags: ['Python', 'TFIDF', 'Naive Bayes', 'Dashboard'],
+    tags: ['Python', 'XGBoost', 'Scikit-Learn', 'Model Evaluation'],
   },
   {
     title: 'Portfolio Risk Dashboard',
@@ -168,7 +168,7 @@ export const projects: Card[] = [
 export const philosophy: { title: string; body: string }[] = [
   {
     title: 'Programmatic-First Analysis',
-    body: 'I treat programmatic analysis as a required first layer, not a fallback. During Co-Keeper, my expense-categorization project, I learned that reaching for complex models before interrogating the data itself is a sequencing problem. Clean data handed to models produces better results: the Naive Bayes classifier\'s accuracy jumped from 68% to 89% when I got this right.',
+    body: 'I treat programmatic analysis as a required first layer, not a fallback. During Co-Keeper, my transaction-categorization project, I learned that reaching for complex models before interrogating the data itself is a sequencing problem. It also taught me to test honestly: a random split said 91%, but training on past years and testing on the next one gave 73% to 86%, which is the number I report.',
   },
   {
     title: 'Human-Readable Infrastructure',
