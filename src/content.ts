@@ -131,14 +131,18 @@ export const projects: Card[] = [
   },
   {
     title: 'Co-Keeper',
-    meta: 'Ledger Account Categorization',
-    body: 'ML model that assigns a company\'s transactions to its general-ledger accounts, started as a team capstone and continued solo',
+    meta: 'Ledger Account Categorization · rebuilt Dec 2026',
+    body: 'ML model that assigns business transactions to general-ledger accounts. Started as a team capstone, then audited and rebuilt from scratch with an honest, year-based evaluation and synthetic data anyone can check',
     points: [
-      '85.9% accuracy on 2025 transactions across 33 accounts, trained only on earlier years, vs 78.9% for a vendor lookup',
-      'Feature pipeline with merchant-name normalization and vendor matching; compared Naive Bayes, CatBoost and XGBoost',
-      'Found that random train/test splits overstate accuracy (about 91%) next to year-based splits (73% to 86%)',
+      '80.3% on an unseen year (2025, synthetic) against 59.7% for a vendor lookup; random splits would have said 84.8%',
+      'On the original private ledger: 91.3% on 2025 against 87.0% for plain Naive Bayes, while keeping about 55% of rows safe to auto-post',
+      'Accuracy study run three times independently and cross-reviewed; the final model choice is documented as made after seeing results',
     ],
-    tags: ['Python', 'XGBoost', 'Scikit-Learn', 'Model Evaluation'],
+    tags: ['Python', 'Naive Bayes', 'Model Evaluation', 'React', 'TypeScript'],
+    links: [
+      { label: 'Explore the explainer (try the model)', href: 'https://gg-dever.github.io/co-keeper-rebuild/', primary: true },
+      { label: 'View code on GitHub', href: 'https://github.com/gg-dever/co-keeper-rebuild' },
+    ],
   },
   {
     title: 'Portfolio Risk Dashboard',

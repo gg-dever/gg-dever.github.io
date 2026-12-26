@@ -74,28 +74,32 @@
 
                 <!-- Co-Keeper -->
                 <div class="featured-project-card">
-                    <div class="featured-badge">ML Model</div>
+                    <div class="featured-badge">ML Model · Rebuilt Dec 2026</div>
                     <h2>Co-Keeper: Ledger Account Categorization</h2>
                     <p class="featured-description">
-                        Started as a Le Wagon team capstone and continued solo. An ML model that assigns a company's transactions
-                        to its general-ledger accounts. On 2025 transactions, trained only on earlier years, it reached 85.9% accuracy
-                        across 33 accounts, against 78.9% for a vendor lookup.
+                        Started as a Le Wagon team capstone, then audited and rebuilt from scratch. An ML model that assigns business
+                        transactions to general-ledger accounts, evaluated by training on past years and testing on the next one.
+                        On synthetic 2025 data it reaches 80.3%, against 59.7% for a vendor lookup.
                     </p>
                     <div class="featured-highlights">
                         <h4>Key Features:</h4>
                         <ul>
-                            <li>Merchant-name normalization and vendor matching</li>
-                            <li>Naive Bayes, CatBoost and XGBoost compared</li>
-                            <li>Year-based evaluation (73% to 86%) instead of a random split (about 91%)</li>
-                            <li>Single company's books; code private because it contains client data</li>
+                            <li>Naive Bayes with amount features and recency weighting, running in the browser</li>
+                            <li>Year-based evaluation instead of a flattering random split</li>
+                            <li>Private-ledger check (totals only): 91.3% on 2025 vs 87.0% for plain Naive Bayes</li>
+                            <li>Three independent study runs and a cross-review, fully documented</li>
                         </ul>
                     </div>
                     <div class="project-tags" style="margin-top: 1.5rem;">
                         <span class="tag">Python</span>
-                        <span class="tag">XGBoost</span>
-                        <span class="tag">Scikit-Learn</span>
+                        <span class="tag">Naive Bayes</span>
                         <span class="tag">Model Evaluation</span>
+                        <span class="tag">React</span>
                     </div>
+                    <a href="https://gg-dever.github.io/co-keeper-rebuild/" target="_blank" class="btn btn-primary" style="margin-top: 2rem; width: 100%; text-align: center;">
+                        Explore the Explainer →
+                    </a>
+                </div>
                 </div>
 
                 <div class="featured-project-card">
